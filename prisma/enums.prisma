@@ -5,6 +5,7 @@ enum JobStatus {
   EXPIRED
   DOWN
   Reopen
+  DELETED
 }
 
 enum JobType {

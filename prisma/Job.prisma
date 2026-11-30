@@ -1,6 +1,6 @@
 model Job {
   id                    String                   @id @default(cuid())
-  apiId                 String?                  @unique
+  apiId                 String?
   organizationId        String
   title                 String
   visibility            String

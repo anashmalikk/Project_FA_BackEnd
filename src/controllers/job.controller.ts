@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "@/database/prisma";
+import { Prisma } from "@prisma/client"
 
 export class JobController {
   public static async getJobAll(
@@ -19,14 +20,17 @@ export class JobController {
         typeof req.query["search"] === "string"
           ? req.query["search"].trim()
           : "";
-      const where = search
-        ? {
-          title: {
+      const where: Prisma.JobWhereInput = search
+    ? {
+        title: {
             contains: search,
-            mode: "insensitive" as const
-          }
-        }
-        : {};
+            mode: "insensitive",
+        },
+        status: "LIVE",
+    }
+    : {
+        status: "LIVE",
+    };
       const jobs = await prisma.job.findMany({
         where,
         orderBy: {
@@ -45,7 +49,7 @@ export class JobController {
         take: limit,
 
       });
-      const count = await prisma.job.count({where});
+      const count = await prisma.job.count({ where });
 
       res.status(200).json({
         success: true,

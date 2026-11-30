@@ -1,0 +1,383 @@
+[
+  {
+    "name": "dashboard.view",
+    "desc": "View the admin dashboard and summary metrics.",
+    "code": "PRM_7F3DFF58BFC548B85F3A8E97"
+  },
+  {
+    "name": "dashboard.analytics.view",
+    "desc": "View platform analytics and performance metrics.",
+    "code": "PRM_A6F3924109AA79C359AED300"
+  },
+  {
+    "name": "dashboard.reports.export",
+    "desc": "Export dashboard reports and metrics.",
+    "code": "PRM_97B4CCEA97BD1EAA7467B6BC"
+  },
+  {
+    "name": "jobs.view",
+    "desc": "View the list of jobs and job details.",
+    "code": "PRM_2F1D1D20A8B0510D3A15BFAF"
+  },
+  {
+    "name": "jobs.create",
+    "desc": "Create and publish a new job listing.",
+    "code": "PRM_0E956E3FD11DFB3107695539"
+  },
+  {
+    "name": "jobs.update",
+    "desc": "Edit existing job listings.",
+    "code": "PRM_4E2E17548A173B59F1D929FF"
+  },
+  {
+    "name": "jobs.delete",
+    "desc": "Delete job listings.",
+    "code": "PRM_1F230F37FEA32919342BFC26"
+  },
+  {
+    "name": "jobs.publish",
+    "desc": "Publish draft or pending job listings.",
+    "code": "PRM_229D86AFDC9BE88411CE6697"
+  },
+  {
+    "name": "jobs.unpublish",
+    "desc": "Unpublish live job listings.",
+    "code": "PRM_FAC439D2947BE882D34B1193"
+  },
+  {
+    "name": "jobs.close",
+    "desc": "Close job listings and stop accepting applications.",
+    "code": "PRM_8E0C29112787BF48FC59419C"
+  },
+  {
+    "name": "jobs.expire",
+    "desc": "Manually mark job listings as expired.",
+    "code": "PRM_C4C0065ED6E244DBE0908603"
+  },
+  {
+    "name": "jobs.feature",
+    "desc": "Mark job listings as featured or remove featured status.",
+    "code": "PRM_0F396AFD16F6B65FB605C153"
+  },
+  {
+    "name": "jobs.moderate",
+    "desc": "Review and moderate job listings before or after publication.",
+    "code": "PRM_CAC607974BBB9C6969F74C38"
+  },
+  {
+    "name": "jobs.import",
+    "desc": "Import job listings in bulk.",
+    "code": "PRM_122E8CAC0F9DCFC90EEA80A3"
+  },
+  {
+    "name": "jobs.export",
+    "desc": "Export job listings.",
+    "code": "PRM_3C5013DBEFF7039A266A196F"
+  },
+  {
+    "name": "jobs.bulk_update",
+    "desc": "Perform bulk actions on multiple job listings.",
+    "code": "PRM_FD182F1E124006FE3AF58620"
+  },
+  {
+    "name": "organizations.view",
+    "desc": "View employer and organization profiles.",
+    "code": "PRM_3DA9DCE6A178F9224E94E43E"
+  },
+  {
+    "name": "organizations.create",
+    "desc": "Create a new employer or organization profile.",
+    "code": "PRM_CB422ED770D60B3EFAB25730"
+  },
+  {
+    "name": "organizations.update",
+    "desc": "Edit employer or organization details.",
+    "code": "PRM_C80C241B4A2C19CD46DF06DB"
+  },
+  {
+    "name": "organizations.delete",
+    "desc": "Delete employer or organization profiles.",
+    "code": "PRM_023A3B1758885145F464059C"
+  },
+  {
+    "name": "organizations.verify",
+    "desc": "Verify employer or organization accounts.",
+    "code": "PRM_4FD7C354A4C8794633909DBF"
+  },
+  {
+    "name": "organizations.suspend",
+    "desc": "Suspend or reactivate employer or organization accounts.",
+    "code": "PRM_A026CD6DAC6DA0418C9FFDF0"
+  },
+  {
+    "name": "organizations.feature",
+    "desc": "Feature or unfeature employer or organization profiles.",
+    "code": "PRM_D1734E6AB7424D62CDE6B708"
+  },
+  {
+    "name": "users.view",
+    "desc": "View the list of registered users and their profiles.",
+    "code": "PRM_1284CB410E9B9E35B455F53E"
+  },
+  {
+    "name": "users.create",
+    "desc": "Create a user account from the admin panel.",
+    "code": "PRM_88702CAD29C1CF69B16E0865"
+  },
+  {
+    "name": "users.update",
+    "desc": "Edit user profile information.",
+    "code": "PRM_F87C03723A02030586AD3323"
+  },
+  {
+    "name": "users.delete",
+    "desc": "Delete user accounts.",
+    "code": "PRM_06F39367C011C127A181003F"
+  },
+  {
+    "name": "users.change_status",
+    "desc": "Activate, deactivate, or block user accounts.",
+    "code": "PRM_6CA1DD827F40962F7E460EBA"
+  },
+  {
+    "name": "users.change_role",
+    "desc": "Assign or change a user's role.",
+    "code": "PRM_A28E027D1D020124A2106FEE"
+  },
+  {
+    "name": "users.reset_password",
+    "desc": "Initiate an administrative password reset for a user.",
+    "code": "PRM_A8FAAAA60C01F51ACB03A7BC"
+  },
+  {
+    "name": "users.verify_email",
+    "desc": "Manually verify or revoke email verification for a user.",
+    "code": "PRM_E4A5A0A4F1DA5E964A4EBF61"
+  },
+  {
+    "name": "users.verify_phone",
+    "desc": "Manually verify or revoke phone verification for a user.",
+    "code": "PRM_EF47DFD20AB773C7D90332D3"
+  },
+  {
+    "name": "users.view_activity",
+    "desc": "View user activity and account activity history.",
+    "code": "PRM_15C787678FEDA5C9FDA84831"
+  },
+  {
+    "name": "users.export",
+    "desc": "Export registered user data.",
+    "code": "PRM_D7412C3FED8C91E1B6BA3524"
+  },
+  {
+    "name": "roles.view",
+    "desc": "View roles and their assigned permissions.",
+    "code": "PRM_51C13A35800C8C6210566D7E"
+  },
+  {
+    "name": "roles.create",
+    "desc": "Create a new role.",
+    "code": "PRM_33F5807D3665E79CCA127EFB"
+  },
+  {
+    "name": "roles.update",
+    "desc": "Edit role names, descriptions, and configuration.",
+    "code": "PRM_8D08412FAB11B1E8C0E9DD6B"
+  },
+  {
+    "name": "roles.delete",
+    "desc": "Delete roles that are no longer needed.",
+    "code": "PRM_23F80DB4565D4849E7F539A0"
+  },
+  {
+    "name": "roles.assign",
+    "desc": "Assign roles to users.",
+    "code": "PRM_14699FCA9457BE221E2C2FAB"
+  },
+  {
+    "name": "roles.manage_permissions",
+    "desc": "Add or remove permissions assigned to roles.",
+    "code": "PRM_EBB1534773FA1B00A48AC1D9"
+  },
+  {
+    "name": "permissions.view",
+    "desc": "View the available permission catalogue.",
+    "code": "PRM_D5BAC0F9F2FAB0C6B55EF15C"
+  },
+  {
+    "name": "permissions.create",
+    "desc": "Create a new permission.",
+    "code": "PRM_F733A014C9A2E9728FAC0504"
+  },
+  {
+    "name": "permissions.update",
+    "desc": "Edit permission names, descriptions, or codes.",
+    "code": "PRM_F0A628F277FCDE8AC1B99C75"
+  },
+  {
+    "name": "permissions.delete",
+    "desc": "Delete permissions that are no longer used.",
+    "code": "PRM_1464CDEC7178812D47DDAAAF"
+  },
+  {
+    "name": "applications.view",
+    "desc": "View job applications submitted by candidates, if applications are managed on the platform.",
+    "code": "PRM_2A73302624FBF1550EE9F418"
+  },
+  {
+    "name": "applications.update_status",
+    "desc": "Update application statuses, such as shortlisted or rejected.",
+    "code": "PRM_DDE6E31EF524FBFA415AF68A"
+  },
+  {
+    "name": "applications.delete",
+    "desc": "Delete job application records.",
+    "code": "PRM_737F3615FA6417E434559C20"
+  },
+  {
+    "name": "applications.export",
+    "desc": "Export job application records.",
+    "code": "PRM_E51EC1B0D019098672A5E350"
+  },
+  {
+    "name": "categories.view",
+    "desc": "View job categories and related classification data.",
+    "code": "PRM_9C51FAB0C14F5CD17E471AFC"
+  },
+  {
+    "name": "categories.create",
+    "desc": "Create job categories.",
+    "code": "PRM_A18905695DC5C41CD056176D"
+  },
+  {
+    "name": "categories.update",
+    "desc": "Edit job categories.",
+    "code": "PRM_533A679DEBD32FE447730088"
+  },
+  {
+    "name": "categories.delete",
+    "desc": "Delete job categories.",
+    "code": "PRM_5CD47508DF31D0B720B926F0"
+  },
+  {
+    "name": "skills.view",
+    "desc": "View skills used for job classification and candidate matching.",
+    "code": "PRM_8F87D58F50E1A3BB26E49A50"
+  },
+  {
+    "name": "skills.manage",
+    "desc": "Create, edit, or delete skills in the platform catalogue.",
+    "code": "PRM_022F394DE84FF95BBBF10ABA"
+  },
+  {
+    "name": "resources.view",
+    "desc": "View platform resources, guides, and career content.",
+    "code": "PRM_14ED65D365BE447C6E5BF811"
+  },
+  {
+    "name": "resources.create",
+    "desc": "Create resources, guides, and career content.",
+    "code": "PRM_58C1B0ECC747868A8A4A9A6C"
+  },
+  {
+    "name": "resources.update",
+    "desc": "Edit resources, guides, and career content.",
+    "code": "PRM_1BDEC9A4B4E60FCB4C80CC55"
+  },
+  {
+    "name": "resources.delete",
+    "desc": "Delete resources, guides, and career content.",
+    "code": "PRM_9ADE21C60FD71A42C2352CB3"
+  },
+  {
+    "name": "resources.publish",
+    "desc": "Publish or unpublish resources and career content.",
+    "code": "PRM_EB64BDC0B84A368A61DA4D1D"
+  },
+  {
+    "name": "competitions.view",
+    "desc": "View competitions, hackathons, and challenges listed on the platform.",
+    "code": "PRM_0D2735A7EC6D8B143F5A724A"
+  },
+  {
+    "name": "competitions.create",
+    "desc": "Create competitions, hackathons, and challenges.",
+    "code": "PRM_35E9AA0C8283AAC39C21EBF3"
+  },
+  {
+    "name": "competitions.update",
+    "desc": "Edit competition and challenge listings.",
+    "code": "PRM_2BE026C988224F5529FEC445"
+  },
+  {
+    "name": "competitions.delete",
+    "desc": "Delete competition and challenge listings.",
+    "code": "PRM_920DF1DD63758AF127F060AF"
+  },
+  {
+    "name": "competitions.publish",
+    "desc": "Publish or unpublish competition and challenge listings.",
+    "code": "PRM_5702343E103D9FA321ECEC20"
+  },
+  {
+    "name": "ads.view",
+    "desc": "View advertising placements and advertising configuration.",
+    "code": "PRM_E0A0EB9178924A6F7FF0D012"
+  },
+  {
+    "name": "ads.manage",
+    "desc": "Create, edit, enable, or disable advertising placements and settings.",
+    "code": "PRM_88DFC40E8FA9B85062C79819"
+  },
+  {
+    "name": "notifications.view",
+    "desc": "View platform notifications and notification history.",
+    "code": "PRM_74042E090C3260701C028988"
+  },
+  {
+    "name": "notifications.create",
+    "desc": "Create and send platform notifications.",
+    "code": "PRM_947D6C8C6C8A5A91FECBD9D1"
+  },
+  {
+    "name": "notifications.manage_templates",
+    "desc": "Create or edit notification templates.",
+    "code": "PRM_A26890D0449C23AE5D5896B9"
+  },
+  {
+    "name": "settings.view",
+    "desc": "View platform configuration and settings.",
+    "code": "PRM_1B50FF584D20B540CA7C56B8"
+  },
+  {
+    "name": "settings.update",
+    "desc": "Update platform configuration and settings.",
+    "code": "PRM_D7C43D8BEBA1515B61BD30B8"
+  },
+  {
+    "name": "settings.manage_integrations",
+    "desc": "Configure external integrations and API connections.",
+    "code": "PRM_FDB87437EC7A841A6C3BAF05"
+  },
+  {
+    "name": "audit_logs.view",
+    "desc": "View administrative audit logs and recorded actions.",
+    "code": "PRM_3235578DEAB275E8CA080B99"
+  },
+  {
+    "name": "audit_logs.export",
+    "desc": "Export administrative audit logs.",
+    "code": "PRM_60F6CA412E9D99B83CD60817"
+  },
+  {
+    "name": "data.export",
+    "desc": "Export permitted platform data.",
+    "code": "PRM_AA5D103E98E24735D563E540"
+  },
+  {
+    "name": "admin.pannelAcess",
+    "desc": "To acess the admin pannel",
+    "code": "PRM_7B2391B8DDA5728AFDEFC55B"
+  }
+
+]

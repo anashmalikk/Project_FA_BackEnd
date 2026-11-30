@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "@/database/prisma";
+import bcrypt from "bcrypt";
 
 export class AdminController {
     public static async getStats(
@@ -59,6 +60,32 @@ export class AdminController {
         }
     }
 
+    public static async createUser(req: Request, res: Response, next: NextFunction) {
+        try {
+            const body = req.body
+            const data = {
+                name: body.name,
+                username: body.username,
+                email: body.email,
+                password: body.password ? await bcrypt.hash(body.password, 12) : await bcrypt.hash(body.email + body.name, 12),
+                phone: body.phone,
+                profileImage: body?.profileImage || "",
+                role: body.role,
+                status: body.status,
+            };
+            const user = await prisma.user.create({ data: data })
+            res.status(200).json({
+                success: true,
+                message: "User Created successfully",
+                data: user,
+            });
+        } catch (error) {
+            next(error)
+        }
+
+
+    }
+
     public static async updateUser(req: Request, res: Response, next: NextFunction) {
         try {
             const { id } = req.params;
@@ -111,7 +138,7 @@ export class AdminController {
                 take: limit,
             });
             const total = await prisma.job.count();
-            
+
             res.status(200).json({
                 success: true,
                 message: "Jobs fetched successfully",
@@ -168,23 +195,63 @@ export class AdminController {
 
     public static async createJob(req: Request, res: Response, next: NextFunction) {
         try {
-            const { title, description, publicUrl, startDate, endDate, status, type, subtype, organizationId, visibility, region } = req.body;
+            const {
+                title,
+                description,
+                aboutCompany,
+                applyUrl,
+                educationAndSkills,
+                endDate,
+                experience,
+                organizationId,
+                playersCount,
+                postedDate,
+                publicUrl,
+                region,
+                registerCount,
+                roleAndResponsibility,
+                seoUrl,
+                source,
+                startDate,
+                status,
+                subtype,
+                type,
+                visibility,
+            } = req.body;
+
             const job = await prisma.job.create({
                 data: {
                     title,
                     description,
+                    aboutCompany,
+                    applyUrl,
+                    educationAndSkills,
+                    experience,
+                    roleAndResponsibility,
+
                     publicUrl,
-                    startDate,
-                    endDate,
+                    seoUrl,
+
+                    startDate: startDate ? new Date(startDate) : null,
+                    endDate: endDate ? new Date(endDate) : null,
+                    postedDate: postedDate ? new Date(postedDate) : null,
+
+                    playersCount: playersCount != null ? Number(playersCount) : null,
+                    registerCount: registerCount != null ? Number(registerCount) : null,
+
                     status,
                     type,
                     subtype,
                     visibility,
                     region,
-                    apiId: "Manual",
+                    source: source || "MANUAL",
+
+                    apiId: null,
 
                     organization: {
-                        connect: { id: organizationId },
+                        connect: {
+                            id: organizationId,
+                        },
                     },
                 },
             });
@@ -263,6 +330,26 @@ export class AdminController {
             res.status(200).json({
                 success: true,
                 message: "Job deleted successfully",
+                data: job,
+            });
+        } catch (error) {
+            next(error);
+        }
+    }
+    public static async liveOnOff(req: Request, res: Response, next: NextFunction) {
+        try {
+            const { id, status } = req.body;
+            const job = await prisma.job.update({
+                where: {
+                    id
+                },
+                data: {
+                    status
+                }
+            });
+            res.status(200).json({
+                success: true,
+                message: "Job status change successfully",
                 data: job,
             });
         } catch (error) {
@@ -401,11 +488,12 @@ export class AdminController {
         next: NextFunction
     ) {
         try {
-            const { name, permissions } = req.body;
+            const { name, permissions, description } = req.body;
 
             const role = await prisma.role.create({
                 data: {
                     name,
+                    desc: description,
                     permissions: permissions ?? [],
                 },
             });
@@ -413,6 +501,38 @@ export class AdminController {
             res.status(201).json({
                 success: true,
                 message: "Role created successfully",
+                data: role,
+            });
+        } catch (error) {
+            next(error);
+        }
+    }
+
+    public static async editRole(
+        req: Request,
+        res: Response,
+        next: NextFunction
+    ) {
+        try {
+            const { id, name, permissions, description } = req.body;
+
+            if (!id) throw new Error("id is required ");
+
+
+            const role = await prisma.role.update({
+                data: {
+                    name,
+                    desc: description,
+                    permissions: permissions ?? [],
+                },
+                where: {
+                    id: id
+                }
+            });
+
+            res.status(201).json({
+                success: true,
+                message: "Role updated successfully",
                 data: role,
             });
         } catch (error) {

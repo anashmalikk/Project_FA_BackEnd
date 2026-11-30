@@ -54,6 +54,7 @@ const registerSchema = z.object({
   email: emailSchema,
   password: passwordSchema,
   username: z.string().trim().min(3).max(30).optional(),
+  role: z.string().trim(),
 });
 
 const loginSchema = z.object({
@@ -187,7 +188,7 @@ export class AuthController {
     if (!parsed.success) {
       return res.status(400).json({ success: false, message: "Invalid input", errors: parsed.error.flatten() });
     }
-    const { name, email, password, username } = parsed.data;
+    const { name, email, password, username, role } = parsed.data;
 
     try {
       const existing = await prisma.user.findFirst({
@@ -200,10 +201,25 @@ export class AuthController {
 
       const hashed = await hashPassword(password);
       const user = await prisma.user.create({
-        data: { name, email, password: hashed, username },
+        data: {
+          name,
+          email,
+          password: hashed,
+          username,
+          UserRole: {
+            connect: {
+              id: role,
+            },
+          },
+        },
+        include: {
+          UserRole: true,
+        },
       });
-
-      const accessToken = signAccessToken(user.id, user.role);
+      if (!user.UserRole) {
+        throw new Error("User role not assigned");
+      }
+      const accessToken = signAccessToken(user.id, user.UserRole.id);
       const refreshToken = await issueSession(user.id);
 
       await logAudit(user.id, "REGISTER", req);
@@ -213,7 +229,7 @@ export class AuthController {
         success: true,
         message: "Account created",
         accessToken,
-        user: { id: user.id, name: user.name, email: user.email, role: user.role },
+        user: { id: user.id, name: user.name, email: user.email, role: user.role ,permission:user.UserRole.permissions},
       });
     } catch (error) {
       console.error("[AuthController.register]", error);
@@ -230,7 +246,14 @@ export class AuthController {
     const { email, password } = parsed.data;
 
     try {
-      const user = await prisma.user.findUnique({ where: { email } });
+      const user = await prisma.user.findUnique(
+        {
+          where: { email },
+          include: {
+            UserRole: true,
+          },
+        }
+      );
       // Always hash-compare against *something*, even if the user doesn't exist,
       // so response timing doesn't leak whether the email is registered.
       const passwordHashToCheck = user?.password ?? "$2b$12$invalidsaltinvalidsaltinvalidsalt.......";
@@ -243,8 +266,10 @@ export class AuthController {
       if (user.status !== "ACTIVE") {
         return res.status(403).json({ success: false, message: "This account is not active" });
       }
-
-      const accessToken = signAccessToken(user.id, user.role);
+      if (!user.UserRole) {
+        throw new Error("User role not assigned");
+      }
+      const accessToken = signAccessToken(user.id, user.UserRole.id);
       const refreshToken = await issueSession(user.id);
 
       await prisma.user.update({
@@ -258,7 +283,7 @@ export class AuthController {
         success: true,
         message: "Login successful",
         accessToken,
-        user: { id: user.id, name: user.name, email: user.email, role: user.role },
+        user: { id: user.id, name: user.name, email: user.email, role: user.role ,permissions:user.UserRole.permissions},
       });
     } catch (error) {
       console.error("[AuthController.login]", error);
@@ -282,7 +307,7 @@ export class AuthController {
         return res.status(401).json({ success: false, message: "Session expired, please log in again" });
       }
 
-      const user = await prisma.user.findUnique({ where: { id: stored.userId } });
+      const user = await prisma.user.findUnique({ where: { id: stored.userId }, include: { UserRole: true } });
       if (user?.status !== "ACTIVE") {
         clearAuthCookies(res);
         return res.status(401).json({ success: false, message: "Session expired, please log in again" });
@@ -291,7 +316,10 @@ export class AuthController {
       // Rotate: delete the used token, issue a new one (prevents replay of a stolen token).
       await prisma.refreshToken.delete({ where: { tokenHash } });
       const newRefreshToken = await issueSession(user.id);
-      const newAccessToken = signAccessToken(user.id, user.role);
+      if (!user.UserRole) {
+        throw new Error("User role not assigned");
+      }
+      const newAccessToken = signAccessToken(user.id, user.UserRole.id);
 
       setAuthCookies(res, newAccessToken, newRefreshToken);
       return res.status(200).json({ success: true, accessToken: newAccessToken });

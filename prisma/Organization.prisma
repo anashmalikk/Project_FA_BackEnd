@@ -1,6 +1,6 @@
 model Organization {
   id          String   @id @default(cuid())
-  apiId       String?  @unique
+  apiId       String?
   name        String
   description String?
   website     String?

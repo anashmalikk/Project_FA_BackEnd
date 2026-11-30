@@ -6,7 +6,8 @@ model User {
   password            String
   phone               String?
   profileImage        String?
-  role                UserRole             @default(USER)
+  role                String
+  UserRole            Role                 @relation(fields: [role], references: [id])
   status              UserStatus           @default(ACTIVE)
   emailVerified       Boolean              @default(false)
   phoneVerified       Boolean              @default(false)
@@ -20,9 +21,12 @@ model User {
 }
 
 model Role {
-  id        String   @id @default(uuid())
-  name      String   @unique
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  permissions Json?
+  id          String   @id @default(uuid())
+  name        String   @unique
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  permissions String[]
+  status      Boolean  @default(true)
+  desc        String?
+  users       User[]
 }

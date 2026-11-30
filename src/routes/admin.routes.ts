@@ -15,6 +15,9 @@ adminRouter.get("/stats", (req, res, next) => {
 adminRouter.get("/users", (req, res, next) => {
   void AdminController.getAllUsers(req, res, next);
 });
+adminRouter.post("/users",(req,res,next)=>{
+  void AdminController.createUser(req,res,next);
+})
 
 adminRouter.patch("/users/:id", (req, res, next) => {
   void AdminController.updateUser(req, res, next);
@@ -39,6 +42,9 @@ adminRouter.put("/jobs/:id", (req, res, next) => {
 
 adminRouter.delete("/jobs/:id", (req, res, next) => {
   void AdminController.deleteJob(req, res, next);
+});
+adminRouter.put("/jobslive", (req, res, next) => {
+  void AdminController.liveOnOff(req, res, next);
 });
 
 /* Organizations */
@@ -65,6 +71,10 @@ adminRouter.get("/roles", (req, res, next) => {
 
 adminRouter.post("/roles", (req, res, next) => {
   void AdminController.createRole(req, res, next);
+});
+
+adminRouter.post("/role/edit", (req, res, next) => {
+  void AdminController.editRole(req, res, next);
 });
 
 adminRouter.put("/roles/:id/permissions", (req, res, next) => {

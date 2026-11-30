@@ -29,6 +29,7 @@ export const createApp = (): express.Application => {
       origin: [
         "https://fafront.netlify.app",
         "http://localhost:3000",
+        " http://9.73.26.62:3000",
       ],
       credentials: true,
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
