@@ -268,47 +268,109 @@ export class AdminController {
     public static async updateJob(req: Request, res: Response, next: NextFunction) {
         try {
             const { id } = req.params;
-            const { title, description, publicUrl, startDate, endDate, status, type, subtype, organizationId, displayConfigId, images, locations, skills, rounds, registration } = req.body;
+
+            const {
+                title,
+                description,
+                aboutCompany,
+                applyUrl,
+                educationAndSkills,
+                endDate,
+                experience,
+                organizationId,
+                playersCount,
+                postedDate,
+                publicUrl,
+                region,
+                registerCount,
+                roleAndResponsibility,
+                seoUrl,
+                source,
+                startDate,
+                status,
+                subtype,
+                type,
+                visibility,
+                displayConfigId,
+                images,
+                locations,
+                skills,
+                rounds,
+                registration,
+            } = req.body;
+
             const job = await prisma.job.update({
-                where: {
-                    id: id,
-                },
+                where: { id },
                 data: {
                     title,
                     description,
+                    aboutCompany,
+                    applyUrl,
+                    educationAndSkills,
+                    experience,
+                    roleAndResponsibility,
+
                     publicUrl,
-                    startDate,
-                    endDate,
+                    seoUrl,
+
+                    startDate: startDate ? new Date(startDate) : null,
+                    endDate: endDate ? new Date(endDate) : null,
+                    postedDate: postedDate ? new Date(postedDate) : null,
+
+                    playersCount: playersCount != null ? Number(playersCount) : null,
+                    registerCount: registerCount != null ? Number(registerCount) : null,
+
                     status,
                     type,
                     subtype,
-                    organization: {
-                        connect: {
-                            id: organizationId,
+                    visibility,
+                    region,
+                    source,
+
+                    ...(organizationId && {
+                        organization: {
+                            connect: { id: organizationId },
                         },
-                    },
-                    displayConfig: {
-                        connect: {
-                            id: displayConfigId,
+                    }),
+
+                    ...(displayConfigId && {
+                        displayConfig: {
+                            connect: { id: displayConfigId },
                         },
-                    },
-                    images: {
-                        create: images,
-                    },
-                    locations: {
-                        create: locations,
-                    },
-                    skills: {
-                        create: skills,
-                    },
-                    rounds: {
-                        create: rounds,
-                    },
-                    registration: {
-                        create: registration,
-                    },
+                    }),
+
+                    ...(images && {
+                        images: {
+                            create: images,
+                        },
+                    }),
+
+                    ...(locations && {
+                        locations: {
+                            create: locations,
+                        },
+                    }),
+
+                    ...(skills && {
+                        skills: {
+                            create: skills,
+                        },
+                    }),
+
+                    ...(rounds && {
+                        rounds: {
+                            create: rounds,
+                        },
+                    }),
+
+                    ...(registration && {
+                        registration: {
+                            create: registration,
+                        },
+                    }),
                 },
             });
+
             res.status(200).json({
                 success: true,
                 message: "Job updated successfully",
