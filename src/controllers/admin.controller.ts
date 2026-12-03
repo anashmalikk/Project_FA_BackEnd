@@ -318,7 +318,7 @@ export class AdminController {
                     postedDate: postedDate ? new Date(postedDate) : null,
 
                     playersCount: playersCount != null ? Number(playersCount) : null,
-                    registerCount: registerCount != null ? Number(registerCount) : null,
+                    registerCount: registerCount != null ? Number(registerCount) : 0,
 
                     status,
                     type,

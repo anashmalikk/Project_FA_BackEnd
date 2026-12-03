@@ -21,16 +21,16 @@ export class JobController {
           ? req.query["search"].trim()
           : "";
       const where: Prisma.JobWhereInput = search
-    ? {
-        title: {
+        ? {
+          title: {
             contains: search,
             mode: "insensitive",
-        },
-        status: "LIVE",
-    }
-    : {
-        status: "LIVE",
-    };
+          },
+          status: "LIVE",
+        }
+        : {
+          status: "LIVE",
+        };
       const jobs = await prisma.job.findMany({
         where,
         orderBy: {
@@ -69,19 +69,19 @@ export class JobController {
   ): Promise<void> {
     try {
       const id = req.params['id'];
-      const job = await prisma.job.findUnique({
+      const job = await prisma.job.update({
         where: {
           id: id,
+          status: "LIVE",
+        },
+        data: {
+          registerCount: {
+            increment: 1,
+          },
         },
         include: {
           organization: true,
-          locations: true,
-          skills: true,
-          rounds: true,
-          registration: true,
-          displayConfig: true,
-          images: true
-        }
+        },
       });
       if (!job) {
         res.status(404).json({
